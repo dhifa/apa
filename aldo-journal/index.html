@@ -14,9 +14,9 @@
    COLOUR white paper, blush cloth #f2d9d3 for bands, plum ink #2b2230, wine accent #9a2f4b; night plum #19131c
    TYPE Cormorant Garamond for titles, Newsreader for reading text
    LAYOUT cover as one object on a blush field; chapters as paper pages; 26 perspectives in a page-turning reader with a contents list */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#19131c);--ink:light-dark(#2b2230,#efe5ea);--soft:light-dark(#6e5f68,#b9a8b2);--cloth:light-dark(#f2d9d3,#261c27);--cloth2:light-dark(#e8c3bb,#34263a);--paper:light-dark(#ffffff,#211825);--line:light-dark(#e6d6d2,#3a2d3e);--acc:light-dark(#9a2f4b,#f08aa6)}
+:root{color-scheme:light;--bg:light-dark(#ffffff,#19131c);--ink:light-dark(#2b2230,#efe5ea);--soft:light-dark(#6e5f68,#b9a8b2);--cloth:light-dark(#f2d9d3,#261c27);--cloth2:light-dark(#e8c3bb,#34263a);--paper:light-dark(#ffffff,#211825);--line:light-dark(#e6d6d2,#3a2d3e);--acc:light-dark(#9a2f4b,#f08aa6)}
 :root[data-theme=light]{color-scheme:light}
-:root[data-theme=dark]{color-scheme:dark}
+:root[data-theme=dark]{color-scheme:light}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:64px}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.7 Newsreader,Georgia,"Times New Roman",serif;overflow-x:clip}
@@ -43,8 +43,6 @@ nav.top .scroll a:hover,nav.top .scroll a:focus-visible{color:var(--ink);backgro
 .book .sub2{font-style:italic;color:var(--soft);margin-top:6px}
 .book figure{margin:22px auto 10px;max-width:520px}
 .book img{display:block;width:100%;height:auto;mix-blend-mode:multiply}
-:root[data-theme=dark] .book img{filter:invert(1);mix-blend-mode:screen}
-@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .book img{filter:invert(1);mix-blend-mode:screen}}
 .book .by{margin-top:8px;font-size:16px;color:var(--soft)}
 .book .by strong{display:block;font:600 24px/1.3 "Cormorant Garamond",Georgia,serif;color:var(--ink);letter-spacing:.04em}
 .book .ded{max-width:480px;margin:18px auto 0;font-size:16px;color:var(--soft);border-top:1px solid var(--line);padding-top:18px}
