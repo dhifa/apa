@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jurnal Apresiasi Aldo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion: tender, hushed, a love letter typeset as a small book
+   IDEA a printed hardback journal: cover, bilingual abstract, prologue, 26 pages to turn, epilogue, colophon
+   PICTURE the original pencil sketch on the book's cover; a true-scale 67-day timeline in the prologue
+   COLOUR white paper, blush cloth #f2d9d3 for bands, plum ink #2b2230, wine accent #9a2f4b; night plum #19131c
+   TYPE Cormorant Garamond for titles, Newsreader for reading text
+   LAYOUT cover as one object on a blush field; chapters as paper pages; 26 perspectives in a page-turning reader with a contents list */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#19131c);--ink:light-dark(#2b2230,#efe5ea);--soft:light-dark(#6e5f68,#b9a8b2);--cloth:light-dark(#f2d9d3,#261c27);--cloth2:light-dark(#e8c3bb,#34263a);--paper:light-dark(#ffffff,#211825);--line:light-dark(#e6d6d2,#3a2d3e);--acc:light-dark(#9a2f4b,#f08aa6)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.7 Newsreader,Georgia,"Times New Roman",serif;overflow-x:clip}
+h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;line-height:1.08;letter-spacing:-.01em;text-wrap:balance;margin:0}
+p{margin:0 0 1em}
+em,i{font-style:italic}
+a{color:inherit}
+.band{padding-block:clamp(40px,6vw,88px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1100px;margin:0 auto}
+.read{max-width:680px;margin:0 auto}
+.cloth{background:var(--cloth)}
+nav.top{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+nav.top .in{display:flex;align-items:center;gap:20px;max-width:1100px;margin:0 auto;padding:10px max(5vw,16px)}
+nav.top b{font:600 20px/1 "Cormorant Garamond",Georgia,serif;white-space:nowrap}
+nav.top .scroll{display:flex;gap:4px;overflow-x:auto;margin-left:auto;scrollbar-width:none}
+nav.top .scroll a{flex:none;text-decoration:none;font-size:15px;padding:8px 12px;border-radius:99px;color:var(--soft)}
+nav.top .scroll a:hover,nav.top .scroll a:focus-visible{color:var(--ink);background:var(--cloth)}
+.cover{display:grid;place-items:center}
+.book{width:min(100%,760px);background:var(--paper);border-radius:4px 14px 14px 4px;box-shadow:0 1px 0 var(--line),-10px 0 0 -2px var(--cloth2),0 30px 60px -30px rgb(80 30 50/.35);padding:clamp(28px,6vw,64px) clamp(20px,6vw,72px);text-align:center;position:relative}
+.book::before{content:"";position:absolute;left:0;top:0;bottom:0;width:14px;border-radius:4px 0 0 4px;background:linear-gradient(90deg,rgb(0 0 0/.08),transparent)}
+.book .kind{font-size:15px;color:var(--soft);margin-bottom:18px}
+.book h1{font-size:clamp(30px,5.4vw,50px);letter-spacing:.01em}
+.book .sub{font:600 clamp(22px,3.4vw,30px)/1.2 "Cormorant Garamond",Georgia,serif;margin-top:10px;color:var(--acc)}
+.book .sub2{font-style:italic;color:var(--soft);margin-top:6px}
+.book figure{margin:22px auto 10px;max-width:520px}
+.book img{display:block;width:100%;height:auto;mix-blend-mode:multiply}
+:root[data-theme=dark] .book img{filter:invert(1);mix-blend-mode:screen}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .book img{filter:invert(1);mix-blend-mode:screen}}
+.book .by{margin-top:8px;font-size:16px;color:var(--soft)}
+.book .by strong{display:block;font:600 24px/1.3 "Cormorant Garamond",Georgia,serif;color:var(--ink);letter-spacing:.04em}
+.book .ded{max-width:480px;margin:18px auto 0;font-size:16px;color:var(--soft);border-top:1px solid var(--line);padding-top:18px}
+.book .ded b{color:var(--ink);font-weight:500}
+.book .age{display:inline-block;margin-top:18px;font:italic 500 20px/1.3 "Cormorant Garamond",Georgia,serif}
+.chap{text-align:center;margin-bottom:clamp(24px,4vw,44px)}
+.chap span{display:block;font:italic 500 20px/1.2 "Cormorant Garamond",Georgia,serif;color:var(--acc);margin-bottom:6px}
+.chap h2{font-size:clamp(32px,5vw,48px)}
+.duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(24px,5vw,64px)}
+.duo h3{font-size:26px;margin-bottom:14px}
+.duo .en{color:var(--soft)}
+.duo p{text-align:justify;hyphens:auto}
+.sign{font:italic 600 22px/1.3 "Cormorant Garamond",Georgia,serif;color:var(--acc)}
+.tl{position:relative;margin:clamp(28px,4vw,48px) 0 clamp(20px,3vw,36px);height:230px}
+.tl .rail{position:absolute;left:0;right:0;top:114px;height:2px;background:var(--line)}
+.tl .ph{position:absolute;top:104px;margin-left:12px;height:22px;border-radius:99px;font-size:13px;line-height:22px;padding:0 8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--ink)}
+.tl .ph.s{background:var(--cloth2)}
+.tl .ph.w{background:color-mix(in srgb,var(--acc) 22%,var(--bg))}
+.tl .m{position:absolute;width:0;top:0;bottom:0}
+.tl .m i{position:absolute;left:-8px;top:107px;width:16px;height:16px;border-radius:50%;background:var(--bg);border:3px solid var(--acc)}
+.tl .m.big i{left:-11px;top:104px;width:22px;height:22px;background:var(--acc)}
+.tl .m div{position:absolute;width:150px;left:-75px;text-align:center;font-size:14px;line-height:1.35}
+.tl .m.up div{bottom:136px}
+.tl .m.dn div{top:136px}
+.tl .m.l div{left:-4px;text-align:left}
+.tl .m.r div{left:auto;right:-4px;text-align:right}
+.tl .m b{display:block;font:700 18px/1.2 "Cormorant Garamond",Georgia,serif;color:var(--acc);white-space:nowrap}
+.tl .m .up-l,.tl .m .dn-l{color:var(--soft)}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(9em,1fr));gap:12px;margin:0 0 clamp(28px,4vw,44px)}
+.facts div{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+.facts b{display:block;font:700 clamp(34px,5vw,44px)/1 "Cormorant Garamond",Georgia,serif;color:var(--acc)}
+.facts span{font-size:14px;color:var(--soft)}
+.prose p{text-align:justify;hyphens:auto}
+.lead{font-size:18px}
+.reader{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:start}
+.toc{position:sticky;top:76px;background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:14px 8px 14px 14px;max-height:calc(100svh - 96px);overflow:auto}
+.toc h3{font-size:22px;margin:0 0 8px 6px}
+.toc ol{list-style:none;margin:0;padding:0}
+.toc button{all:unset;box-sizing:border-box;cursor:pointer;display:grid;grid-template-columns:2.2em minmax(0,1fr);gap:6px;width:100%;padding:7px 8px;border-radius:8px;font-size:15px;line-height:1.3;min-height:36px;align-items:center}
+.toc button span{font:700 17px/1 "Cormorant Garamond",Georgia,serif;color:var(--soft);text-align:right}
+.toc button:hover{background:var(--cloth)}
+.toc button:focus-visible{outline:2px solid var(--acc);outline-offset:1px}
+.toc button[aria-current=true]{background:var(--cloth);color:var(--acc)}
+.toc button[aria-current=true] span{color:var(--acc)}
+.pages{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;align-items:flex-start;scrollbar-width:none;transition:height .35s ease;border-radius:4px 14px 14px 4px}
+.pages::-webkit-scrollbar{display:none}
+.pg{flex:0 0 100%;scroll-snap-align:start;background:var(--paper);border:1px solid var(--line);border-radius:4px 14px 14px 4px;padding:clamp(24px,5vw,56px) clamp(20px,5vw,60px) 28px;position:relative}
+.pg .ord{font:italic 500 20px/1.2 "Cormorant Garamond",Georgia,serif;color:var(--acc)}
+.pg h3{font-size:clamp(30px,4.4vw,42px);margin:6px 0 18px}
+.pg blockquote{margin:0 0 22px;padding:0 0 0 18px;border-left:2px solid var(--cloth2);font:italic 500 21px/1.45 "Cormorant Garamond",Georgia,serif;color:var(--soft)}
+.pg p{text-align:justify;hyphens:auto}
+.pg .no{display:block;text-align:center;font-size:14px;color:var(--soft);margin-top:18px}
+.turn{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:16px}
+.turn button{white-space:nowrap;font:500 16px/1 Newsreader,Georgia,serif;color:var(--ink);background:var(--paper);border:1px solid var(--line);border-radius:99px;min-height:44px;padding:0 20px;cursor:pointer}
+.turn button:hover{border-color:var(--acc);color:var(--acc)}
+.turn button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.turn button:disabled{opacity:.4;cursor:default;border-color:var(--line);color:var(--ink)}
+.turn output{font:600 20px/1 "Cormorant Garamond",Georgia,serif;white-space:nowrap}
+.turn .bar{flex:1;height:3px;background:var(--line);border-radius:3px;overflow:hidden}
+.turn .bar i{display:block;height:100%;width:0;background:var(--acc);transition:width .3s}
+.pause{font:italic 600 clamp(26px,4vw,34px)/1.25 "Cormorant Garamond",Georgia,serif;color:var(--acc);text-align:center;margin:36px 0 24px}
+.wish{font:600 clamp(40px,7vw,68px)/1.05 "Cormorant Garamond",Georgia,serif;text-align:center;margin:44px 0 12px;color:var(--acc)}
+.close{text-align:center;font-style:italic;color:var(--soft)}
+.rule{width:min(320px,60%);height:1px;background:var(--line);margin:44px auto}
+.colo{text-align:center}
+.colo h3{font-size:28px;font-style:italic;font-weight:500}
+.author{display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:start}
+.author h2{font-size:clamp(30px,4vw,40px)}
+.author .meta{color:var(--soft);font-size:15px;margin-top:8px}
+footer{border-top:1px solid var(--line);text-align:center;font-size:14px;color:var(--soft);padding:24px 16px 32px}
+@media(max-width:860px){.reader{grid-template-columns:minmax(0,1fr)}.toc{order:2;position:static;max-height:none}.toc ol{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:4px}}
+@media(max-width:700px){.duo{grid-template-columns:minmax(0,1fr)}.author{grid-template-columns:minmax(0,1fr)}
+.tl{height:auto;padding-left:28px}.tl .rail{left:9px;right:auto;top:6px;bottom:6px;width:2px;height:auto}.tl .ph{display:none}.tl .m{position:relative;left:auto!important;width:auto;padding:0 0 18px}.tl .m i,.tl .m.big i{left:-27px;top:3px}.tl .m.big i{left:-30px;top:0}.tl .m div,.tl .m.up div,.tl .m.dn div,.tl .m.l div,.tl .m.r div{position:static;width:auto;text-align:left}}
+@media(max-width:520px){.toc ol{grid-template-columns:minmax(0,1fr)}nav.top b{display:none}nav.top .scroll{margin-left:0}.turn button{padding:0 14px}.turn .bar{display:none}.lbl{display:none}body{font-size:16.5px}.duo p,.prose p,.pg p{text-align:left}}
+@media(prefers-reduced-motion:reduce){html,.pages{scroll-behavior:auto}.pages,.turn .bar i{transition:none}}
+</style>
+</head>
+<body>
+<nav class="top" aria-label="Bab">
+  <div class="in">
+    <b>Untuk Aldo</b>
+    <div class="scroll">
+      <a href="#sampul">Sampul</a>
+      <a href="#abstrak">Abstrak</a>
+      <a href="#prolog">Prolog</a>
+      <a href="#perspektif">26 Perspektif</a>
+      <a href="#epilog">Epilog</a>
+      <a href="#penulis">Penulis</a>
+    </div>
+  </div>
+</nav>
+
+<header id="sampul" class="band cloth cover">
+  <div class="book">
+    <div class="kind">Personal Appreciation Journal</div>
+    <h1>Dhonadio Aurell Azhar Prihatmaja</h1>
+    <div class="sub">Dua Puluh Enam Perspektif Apresiatif</div>
+    <div class="sub2">Berdasarkan Observasi dan Interpretasi Personal</div>
+    <figure><img src="sampul.jpg" width="1100" height="873" alt="Sketsa pensil Aldo dan Lita berdiri berdampingan sambil tersenyum"></figure>
+    <div class="by">Oleh <strong>LITA KARLINA</strong></div>
+    <p class="ded">Diabadikan dalam catatan yang memuat sejumlah temuan bermakna hasil dari proses pengenalan, pengamatan, dan refleksi personal terhadap <b>Dhonadio Aurell Azhar Prihatmaja (Aldo)</b></p>
+    <div class="age">Dalam rangka merayakan hari kelahirannya yang ke-26, 2026</div>
+  </div>
+</header>
+
+<section id="abstrak" class="band">
+  <div class="wrap">
+    <div class="chap"><span>Pengantar</span><h2>Abstrak · Abstract</h2></div>
+    <div class="duo">
+      <article lang="id">
+        <h3>Abstrak</h3>
+        <p>Personal jurnal ini berjudul <em>“Dhonadio Aurell Azhar Prihatmaja: Dua Puluh Enam Perspektif Apresiatif Berdasarkan Observasi dan Interpretasi Personal”</em>. Penulisan ini dilakukan untuk memberikan gambaran dan pandangan dari sudut pandang personal mengenai bagaimana subjek, yang dalam tulisan ini selanjutnya disebut sebagai Aldo, dipandang sebagai individu dengan berbagai aspek positif yang memiliki makna dan nilai apresiatif tersendiri.</p>
+        <p>Melalui penulisan ini, penulis tidak bermaksud untuk menyampaikan bahwa subjek merupakan individu yang tidak memiliki kekurangan ataupun hal-hal yang masih dapat diperbaiki. Sebaliknya, pembahasan akan difokuskan pada berbagai aspek positif dalam dirinya yang patut untuk dikenali, dihargai, dan diapresiasi. Penulisan ini juga disusun sebagai bagian dari perayaan hari kelahirannya yang ke-26, yang jatuh pada tanggal 8 Desember 2026.</p>
+        <p>Kiranya, tulisan ini dapat menjadi sebuah dokumentasi reflektif mengenai bagaimana kehadirannya dapat memberikan makna yang mendalam bagi orang-orang di sekitarnya. Lebih dari sekadar kumpulan apresiasi, penulisan ini diharapkan dapat menjadi pengingat bahwa terdapat begitu banyak hal baik dalam diri seorang Aldo yang layak untuk disadari, dihargai, dan senantiasa dirayakan.</p>
+        <p class="sign">Selamat ulang tahun, Aldo.</p>
+      </article>
+      <article lang="en" class="en">
+        <h3><em>Abstract</em></h3>
+        <p>This personal journal is entitled <em>“Dhonadio Aurell Azhar Prihatmaja: Twenty-Six Appreciative Perspectives Based on Personal Observation and Interpretation.”</em> This journal is written to provide an overview and personal perspective on how the subject, who will henceforth be referred to as Aldo, is perceived as an individual possessing various positive qualities, each carrying its own significance and appreciative value.</p>
+        <p>Through this writing, the author does not intend to suggest that the subject is an individual without flaws or aspects that could be improved. Rather, the discussion will focus on the various positive qualities within him that deserve to be recognized, valued, and appreciated. This journal is also composed as part of the celebration of 26th birthday, on December 8, 2026.</p>
+        <p>It is hoped that this writing may serve as a reflective documentation of how Aldo's presence brings profound meaning to the people around him. Beyond being merely a collection of appreciations, this journal is intended to serve as a reminder that there are countless good qualities within Aldo that deserve to be acknowledged, appreciated, and continuously celebrated.</p>
+        <p class="sign">Happy birthday, Aldo.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="prolog" class="band cloth">
+  <div class="wrap">
+    <div class="chap"><span>Bagian pembuka</span><h2>Prolog</h2></div>
+    <div class="tl" id="tl" aria-label="Linimasa perkenalan, 2 Oktober sampai 8 Desember 2026">
+      <div class="rail"></div>
+      <div class="ph s" style="left:0;width:9%" title="Media sosial, 6 hari">Media sosial · 6 hari</div>
+      <div class="ph w" style="left:9%;width:14.9%" title="WhatsApp, 10 hari">WhatsApp · 10 hari</div>
+      <div class="m up l" data-d="0"><i></i><div><b>2 Oktober</b>Pertama kali kenal lewat media sosial</div></div>
+      <div class="m dn" data-d="15"><i></i><div><b>17 Oktober</b>Pertemuan pertama di Bandung</div></div>
+      <div class="m up" data-d="36"><i></i><div><b>7 November</b>Bertemu lagi, memutuskan melangkah lebih serius</div></div>
+      <div class="m dn" data-d="42"><i></i><div><b>13 November</b>Pertemuan sebelum Aldo kembali ke Yogyakarta</div></div>
+      <div class="m up big r" data-d="67"><i></i><div><b>8 Desember</b>Ulang tahun ke-26</div></div>
+    </div>
+    <div class="facts">
+      <div><b>67</b><span>hari kalender berkomunikasi</span></div>
+      <div><b>54</b><span>hari interaksi yang diamati</span></div>
+      <div><b>3</b><span>pertemuan langsung</span></div>
+      <div><b>26</b><span>perspektif apresiatif</span></div>
+    </div>
+    <div class="read prose">
+      <p class="lead">Penulis mulai mengenal seorang Aldo untuk pertama kalinya pada tanggal 2 Oktober 2026 melalui salah satu kanal media sosial. Pada tahap awal tersebut, tidak banyak informasi yang dapat diperoleh penulis melalui penelusuran media sosial (<em>social media stalking</em>), mengingat keterbatasan yang tersedia. Meskipun demikian, penulis dapat mengamati sejak awal bagaimana seorang Aldo membangun komunikasi dengan baik, sopan, dan tertata. Hal tersebut membuat proses perkenalan berlangsung secara terarah, meskipun pada saat itu tidak terdapat satu pun teman bersama (<em>mutual friends</em>) di antara keduanya. Penulis dan Aldo juga berasal dari kota yang berbeda dengan jarak yang cukup jauh, serta memiliki latar belakang bidang pekerjaan yang tidak sama. Dengan demikian, pada awal perkenalan, rasanya hampir tidak terdapat kesamaan yang dapat dijadikan titik temu selain rasa penasaran yang tumbuh dari kesan pertama yang positif.</p>
+      <p>Hingga jurnal ini diterbitkan, dengan estimasi proses penulisan selesai pada tanggal 7 Desember 2026, penulis dan Aldo telah melalui proses komunikasi selama kurang lebih enam puluh tujuh hari kalender. Perjalanan tersebut terbagi ke dalam beberapa fase. Enam hari pertama diisi dengan komunikasi melalui media sosial, kemudian dilanjutkan dengan sepuluh hari komunikasi melalui kanal WhatsApp sebagai media percakapan personal. Pada tanggal 17 Oktober 2026, penulis dan Aldo bertemu untuk pertama kalinya di Kota Bandung. Setelah pertemuan tersebut, komunikasi berlanjut dengan intensitas yang lebih tinggi selama kurang lebih tiga belas hari, hingga kemudian mulai tumbuh intensi yang lebih intim di antara keduanya. Keduanya kembali bertemu pada tanggal 7 November 2026 dan, setelah melalui berbagai pertimbangan serta percakapan, memutuskan untuk menjalani hubungan dengan keseriusan yang lebih terarah. Adapun pertemuan terakhir sebelum jurnal ini diterbitkan berlangsung pada tanggal 13 November 2026, tepat sebelum Aldo kembali ke Yogyakarta.</p>
+      <p>Berdasarkan proses pengenalan tersebut, penulis memiliki kurang lebih lima puluh empat hari interaksi yang dapat dijadikan bahan pengamatan, dengan tiga di antaranya merupakan pertemuan secara langsung. Dalam proses penyusunan jurnal ini, penulis menggunakan berbagai pendekatan untuk memperoleh pemahaman yang lebih menyeluruh mengenai seorang Aldo. Pendekatan tersebut meliputi intuisi personal (<em>personal feeling</em>), pengamatan langsung, pengamatan tidak langsung, penyusunan asumsi awal, percakapan yang digunakan untuk memvalidasi hasil pengamatan, serta pertanyaan-pertanyaan yang sengaja dirancang untuk menggali berbagai substansi pembahasan.</p>
+      <p>Seluruh pendekatan tersebut digunakan untuk membangun pemahaman yang tidak hanya bertumpu pada kesan subjektif penulis, tetapi juga mempertimbangkan hal-hal yang dapat diamati, dikomunikasikan, dan dikonfirmasi melalui interaksi bersama Aldo. Dengan demikian, dua puluh enam perspektif apresiatif yang diuraikan dalam jurnal ini merupakan hasil perpaduan antara observasi dan interpretasi apresiatif personal penulis terhadap seorang Aldo.</p>
+    </div>
+  </div>
+</section>
+
+<section id="perspektif" class="band">
+  <div class="wrap">
+    <div class="chap"><span>Bagian utama</span><h2>Hasil Pengamatan dan Apresiasi</h2></div>
+    <div class="read prose" style="margin-bottom:clamp(28px,4vw,48px)">
+      <p>Mulai dari bagian ini, pembahasan akan disampaikan melalui sudut pandang yang lebih personal dan semiformal. Tidak lagi menempatkan kedua pemeran dalam posisi penulis dan subjek, melainkan sebagai aku dan kamu. Perubahan ini menjadi bentuk peralihan dari uraian yang sebelumnya disusun secara objektif menuju ungkapan yang lebih dekat dan personal.</p>
+      <p>Dengan demikian, setiap uraian setelahnya merupakan representasi dari apa yang aku lihat, aku kenali, aku rasakan, dan aku apresiasi tentang kamu. Bukan sebagai bentuk penilaian yang menuntut kesempurnaan, melainkan sebagai caraku menghargai berbagai hal yang menjadikan kamu sebagai dirimu sendiri. Sebab, meskipun masih banyak sisi yang belum aku ketahui, aku ingin tetap punya kesempatan untuk mengenal dan menemukan lebih banyak hal tentang kamu seiring berjalannya waktu.</p>
+    </div>
+
+    <div class="reader">
+      <nav class="toc" aria-label="Daftar isi perspektif">
+        <h3>Daftar isi</h3>
+        <ol id="toc"></ol>
+      </nav>
+      <div>
+        <div class="pages" id="pages" tabindex="0" aria-label="Halaman perspektif, geser atau gunakan tombol panah">
+<article class="pg"><div class="ord">Pertama</div><h3>A smile that brings relief</h3><blockquote>“Sometimes, the sight of someone smiling is enough to make the weight of the world feel a little lighter.”</blockquote>
+<p>Ada sesuatu dari caramu tersenyum yang membuatku senang melihatnya, bahkan terkadang aku sengaja melakukan atau mengatakan sesuatu hanya untuk membuatmu tersenyum. Mungkin di saat yang bersamaan aku menyadari bahwa ada rasa lega tersendiri setiap kali melihat kamu tersenyum. Seolah segala beban yang mungkin sedang kamu pikul perlahan terangkat, dan untuk sesaat, semuanya terasa baik-baik saja. Melihatmu tersenyum membuatku ikut merasa tenang, seakan ada sesuatu yang kembali terasa ringan.</p></article>
+
+<article class="pg"><div class="ord">Kedua</div><h3>Your quiet presence</h3><blockquote>“There is a certain kind of peace that does’nt need to be spoken; it simply exist in the way someone carries themselves.”</blockquote>
+<p>Aku mengapresiasi bagaimana ketenangan menjadi bagian dari pembawaan dirimu. Hal ini tidak hanya terlihat dari caramu berbicara yang cenderung lembut atau <em>soft-spoken</em>, tetapi juga dari bagaimana kamu membawa diri dalam berbagai suasana. Entah ketika kita berkomunikasi melalui pesan singkat, berbincang melalui telepon, maupun bertemu secara langsung, selalu ada kesan tenang yang kamu hadirkan. Menurutku, ketenangan semacam ini merupakan karakter yang tidak selalu mudah ditemukan, sebab ia bukan hanya berkaitan dengan nada suara, melainkan juga dengan bagaimana seseorang berperilaku di hadapan orang lain.</p></article>
+
+<article class="pg"><div class="ord">Ketiga</div><h3>Eyes that feel like home</h3><blockquote>“Some eyes do not merely meet yours; they make you feel as though you have found a quiet place to rest.”</blockquote>
+<p>Aku menyukai bagaimana matamu memiliki kesan yang teduh. Ada ketenangan tersendiri ketika aku memperhatikan tatapanmu, sesuatu yang barangkali sulit dijelaskan secara objektif, tetapi cukup mudah bisa aku rasakan. Bagiku, mata merupakan salah satu bagian yang dapat menyampaikan banyak hal tanpa harus melalui kata-kata. Dan entah bagaimana, tatapanmu selalu memberikan kesan nyaman dan menenangkan. Ini mungkin terdengar sederhana, tetapi menjadi salah satu detail personal yang aku sukai darimu.</p></article>
+
+<article class="pg"><div class="ord">Keempat</div><h3>A mind worth listening to</h3><blockquote>“There is something beautiful about a mind that does not simply collect knowledge, but knows how to turn it into understanding.”</blockquote>
+<p>Aku mengagumi keluasan wawasan yang kamu miliki, terutama dari caramu menjelaskan berbagai hal. Aku menyukai bagaimana kamu mampu menguraikan suatu pembahasan dengan bahasa yang baik, terstruktur, dan mudah dipahami. Ada kesan intelektual yang menarik dari cara kamu menyampaikan pemikiran, bukan semata-mata karena banyaknya hal yang kamu ketahui, melainkan juga karena kemampuanmu dalam mengomunikasikan pengetahuan tersebut kepada orang lain. Aku merasa selalu ada sesuatu yang dapat aku pelajari dari percakapan kita, dan menurutku, bertemu seseorang yang dapat memperluas perspektif melalui percakapan merupakan salah satu hal yang patut disyukuri.</p></article>
+
+<article class="pg"><div class="ord">Kelima</div><h3>The courage to be vulnerable</h3><blockquote>“To let someone see the parts of you that are still hurting is not a sign of weakness, but an extraordinary act of courage.”</blockquote>
+<p>Salah satu hal yang sangat aku apresiasi adalah kemampuanmu untuk menunjukkan berbagai perasaan secara terbuka dan jujur. Kamu tidak hanya memperlihatkan sisi dirimu ketika sedang bahagia, tetapi juga bersedia membagikan hal-hal yang sedang kamu khawatirkan, kesedihan yang kamu rasakan, maupun bagian-bagian dari dirimu yang kamu sadari masih memiliki kekurangan. Bagiku, keterbukaan semacam ini membutuhkan keberanian tersendiri, sebab tidak semua orang memiliki keleluasaan untuk memperlihatkan sisi rentannya kepada orang lain. Aku menghargai bagaimana kamu memberikan ruang bagi seseorang untuk mengenal dirimu secara lebih utuh, tanpa harus selalu menampilkan keadaan yang baik-baik saja.</p></article>
+
+<article class="pg"><div class="ord">Keenam</div><h3>The art of your communication</h3><blockquote>“Perhaps the most beautiful form of communication is not being understood perfectly, but being willing to understand each other sincerely.”</blockquote>
+<p>Hal ini merupakan salah satu aspek yang sudah aku apresiasi sejak awal kita mengenal satu sama lain, bahkan menjadi sesuatu yang cukup sering aku sampaikan kepadamu. Aku menyukai bagaimana kamu mampu menyampaikan maksud, pendapat, maupun perasaan dengan jelas. Kamu juga memberikan ruang bagi percakapan untuk berlangsung secara terbuka, sehingga komunikasi tidak hanya menjadi aktivitas menyampaikan sesuatu, tetapi juga menjadi proses untuk saling memahami. Menurutku, kemampuan berkomunikasi dengan baik bukan hanya tentang kepandaian merangkai kata, melainkan juga tentang kesediaan untuk mendengarkan, memahami sudut pandang lain, dan memastikan bahwa orang yang diajak berbicara merasa dilibatkan.</p></article>
+
+<article class="pg"><div class="ord">Ketujuh</div><h3>A heart full of tenderness</h3><blockquote>“A gentle heart reveals itself not only in the way it loves people, but also in the kindness it extends to the smallest living things.”</blockquote>
+<p>Aku mencintai caramu memberikan perhatian melalui hal-hal yang lembut dan sederhana. Ada sisi penyayang dalam dirimu yang menurutku tidak hanya ditujukan kepada orang-orang terdekat, tetapi juga terlihat dari bagaimana kamu memperlakukan hal-hal lain di sekitarmu. Salah satu contoh yang selalu menarik perhatianku adalah caramu menyayangi kucing. Bagiku, cara seseorang memperlakukan makhluk lain dapat memberikan gambaran tersendiri mengenai kelembutan yang dimilikinya. Aku menyukai bagaimana kasih sayang dalam dirimu tidak selalu harus diwujudkan melalui ungkapan besar, tetapi juga dapat ditemukan dalam perhatian-perhatian kecil yang kamu berikan.</p></article>
+
+<article class="pg"><div class="ord">Kedelapan</div><h3>Gentle, yet firm</h3><blockquote>“True strength is not the absence of gentleness, but the ability to remain kind without surrendering what you stand for.”</blockquote>
+<p>Aku menyukai perpaduan antara pembawaanmu yang tenang, karakter yang lembut, serta kemampuanmu untuk tetap menunjukkan ketegasan. Menurutku, kelembutan tidak selalu berlawanan dengan ketegasan, sebagaimana seseorang yang tenang juga tidak berarti kehilangan wibawanya. Aku melihat bahwa kamu memiliki kemampuan untuk menentukan keputusan, menyampaikan pendapat, dan menetapkan batasan atas hal-hal yang menurutmu penting. Perpaduan tersebut memberikan kesan karismatik tersendiri. Bagiku, hal ini menunjukkan bahwa seseorang dapat tetap bersikap lembut tanpa harus kehilangan prinsip dan pendiriannya.</p></article>
+
+<article class="pg"><div class="ord">Kesembilan</div><h3>The wisdom of looking inward</h3><blockquote>“Growth begins when we stop asking only why things happened to us, and start asking what they can teach us.”</blockquote>
+<p>Ada banyak hal yang aku pelajari darimu mengenai bagaimana seseorang memandang kesedihan, kegagalan, dan berbagai pengalaman yang tidak selalu berjalan sesuai harapan. Aku mengapresiasi kemampuanmu untuk tidak serta-merta menjadikan pengalaman buruk sebagai alasan untuk membenci, menyalahkan, ataupun terus-menerus mengarahkan kesalahan kepada orang lain. Sebaliknya, kamu memperlihatkan bahwa pengalaman tersebut juga dapat menjadi ruang untuk mengevaluasi diri, memahami keadaan secara lebih luas, dan menemukan kesempatan untuk bertumbuh. Aku menyadari bahwa proses introspeksi tidak selalu mudah, tetapi melihat bagaimana kamu berusaha melakukannya memberikan perspektif baru bagiku tentang kedewasaan dalam menghadapi kehidupan.</p></article>
+
+<article class="pg"><div class="ord">Kesepuluh</div><h3>The beauty of being genuine</h3><blockquote>“There is a quiet kind of confidence in being yourself, without feeling the need to become someone else's idea of enough.”</blockquote>
+<p>Aku menyukai bagaimana kamu menjalani kehidupan dengan menjadi dirimu sendiri, termasuk dalam hal-hal yang mungkin bagi sebagian orang terlihat sederhana, seperti pilihan barang yang kamu gunakan, pakaian yang kamu kenakan, maupun berbagai preferensi personal lainnya. Aku melihat bahwa pilihan-pilihan tersebut memiliki alasan tersendiri dan tidak selalu didasarkan pada kebutuhan untuk memberikan kesan tertentu kepada orang lain. Ada konsistensi antara apa yang kamu sukai, apa yang kamu pilih, dan bagaimana kamu memperlihatkan dirimu. Bagiku, sikap apa adanya semacam ini merupakan bentuk kejujuran terhadap diri sendiri, yakni kemampuan untuk merasa cukup dengan pilihan yang dimiliki tanpa harus berlebihan dalam membangun citra di hadapan orang lain.</p></article>
+
+<article class="pg"><div class="ord">Kesebelas</div><h3>A place where I feel safe</h3><blockquote>“Perhaps feeling safe is not about having someone who can carry every burden for you, but knowing that you no longer have to carry everything alone.”</blockquote>
+<p>Aldo, sejak kehadiranmu masuk ke kehidupanku, aku merasa ada perubahan signifikan dalam caraku mempercayai orang lain untuk turut bertanggung jawab atas diriku. Selama ini, aku selalu merasa bahwa pijakan terbaik dan terkuat adalah kakiku sendiri. Namun, bersamamu, aku merasa bahwa aku juga bisa bersandar. Dari bagaimana kamu meyakinkanku hingga bagaimana kamu menjagaku, meskipun hanya dalam kurun waktu singkat setiap kali kita bersama, aku merasa bisa mengistirahatkan mode <em>survival</em>-ku dalam berbagai aspek kehidupan. Terima kasih untuk itu.</p></article>
+
+<article class="pg"><div class="ord">Keduabelas</div><h3>Wisdom beyond emotions</h3><blockquote>“A thoughtful mind knows when to listen to the heart, when to question it, and when to let reason guide the way.”</blockquote>
+<p>Dalam berbagai hal, baik yang sederhana maupun kompleks, aku bisa merasakan bagaimana kamu selalu berusaha mempertimbangkan segala sesuatu dengan bijak dan mengambil keputusan secara rasional. Aku merasa bisa membagikan semua ceritaku dan meminta pendapatmu tanpa ragu. Kebijakanmu dalam menilai sesuatu benar-benar mengimbangi caraku berpikir dan membuatku merasa bahwa kita bisa berdiskusi dengan sangat objektif. Aku suka bagaimana kita bisa saling bertukar perspektif tanpa harus kehilangan rasionalitas masing-masing.</p></article>
+
+<article class="pg"><div class="ord">Ketiga belas</div><h3>The value of time</h3><blockquote>“How we spend our time is, in many ways, a reflection of what and whom we choose to value.”</blockquote>
+<p>Aku juga menaruh rasa hormat terhadap caramu memandang dan menghargai waktu. Meskipun aku pernah mendengar ceritamu tentang bagaimana kamu memiliki keterbatasan dalam mengerjakan beberapa hal secara bersamaan, sejujurnya aku melihat bahwa kamu sudah sangat berusaha mengatasinya dengan memanfaatkan waktumu sebaik mungkin. Aku menghargai bagaimana kamu berusaha memberikan ruang bagi setiap hal yang menjadi tanggung jawabmu dan tetap berusaha hadir untuk orang-orang yang berarti bagimu.</p></article>
+
+<article class="pg"><div class="ord">Keempat belas</div><h3>A mind that turns dreams into plans</h3><blockquote>“Some people dream of the future; others quietly prepare themselves to make that future happen.”</blockquote>
+<p>Aku berharap kamu menyadari bahwa kamu adalah seorang pemikir dan perencana yang baik. Aku menyimpulkan hal ini bahkan sejak pertama kali berinteraksi denganmu melalui telepon. Aku cukup terkesan dengan caramu merencanakan perjalananmu ke Bandung. Saat itu, aku merasa akhirnya ada seseorang yang bisa mengimbangi energiku setelah sekian lama. Hal ini juga membuatku semakin yakin bahwa begitu banyak mimpi yang ingin kamu wujudkan bukan sekadar angan-angan, melainkan bagian dari rencana yang sudah kamu pikirkan dan akan dipersiapkan.</p></article>
+
+<article class="pg"><div class="ord">Kelima belas</div><h3>The courage to choose</h3><blockquote>“Courage is not the certainty that everything will turn out well, but the willingness to move forward despite everything that might go wrong.”</blockquote>
+<p>Aku suka caramu menunjukkan ketegasan dan bagaimana kamu selalu mempertimbangkan baik buruknya dampak dari setiap keputusan yang akan kamu ambil. Meskipun sering kali kamu lebih dominan memikirkan berbagai kemungkinan buruk (<em>worst case scenario</em>), hal itu ternyata tidak membatasimu untuk tetap berani mengambil keputusan. Aku merasa kamu perlu berbangga dengan kemampuanmu yang satu ini, karena melalui keberanian dan ketegasan tersebut, kamu sedang membentuk dirimu menjadi laki-laki yang bisa diandalkan.</p></article>
+
+<article class="pg"><div class="ord">Keenam belas</div><h3>A dedication that speaks for itself</h3><blockquote>“The things we genuinely care about deserve more than our intentions; they deserve the best of our efforts.”</blockquote>
+<p>Aldo, aku sangat mengapresiasi bagaimana kamu selalu berusaha memberikan usaha terbaik terhadap apa pun yang sedang kamu kerjakan. Bahkan, dari hal sederhana seperti caramu membangun kedekatan pada awal perkenalan kita, aku bisa melihat bagaimana kamu <em>take it seriously</em> dan bersedia mencurahkan banyak energi untuk sesuatu yang memang ingin kamu ingin lakukan. Ternyata, hal yang sama juga tercermin dalam pekerjaanmu. Aldo, <em>you deserve every progress in your career and every trust that you've earned from your superiors and colleagues</em>, karena kamu memiliki integritas dan dedikasi yang tinggi. Aku bangga sekali!</p></article>
+
+<article class="pg"><div class="ord">Ketujuh belas</div><h3>A son worth being proud of</h3><blockquote>“One of life's quietest achievements is becoming someone whose presence makes the people who raised them feel proud.”</blockquote>
+<p>Meskipun kamu belum banyak bercerita tentang latar belakang keluargamu, dari beberapa penggalan cerita yang pernah kamu bagikan, aku bisa mengagumi bagaimana kamu tumbuh sebagai satu-satunya putra di keluargamu dan berhasil menjadi sosok anak laki-laki yang begitu membanggakan. Aldo, aku yakin mamamu menaruh rasa bangga yang sama besarnya pun juga papamu pasti melihatmu dengan penuh senyum dari surga-Nya. Anak laki-lakinya tumbuh menjadi seseorang yang sebaik dan sekuat ini. Aku berharap kamu juga bisa melihat dirimu sebagaimana orang-orang yang menyayangimu melihatmu.</p></article>
+
+<article class="pg"><div class="ord">Kedelapan belas</div><h3>The strength of standing on your own</h3><blockquote>“Independence is learning to stand on your own, while never allowing the world to take away the softness of your heart.”</blockquote>
+<p>Aku sesekali masih cukup termenung ketika memikirkan bagaimana keseharianmu selama ini banyak diisi dengan kesendirian dan kemandirian sebesar itu. Aku bahkan sering kali bertanya-tanya, bagaimana kamu bisa menjalani semua keseharianmu sendiri? Bagaimana kamu melewati hari-harimu, menyelesaikan berbagai hal, dan bertahan dengan segala tanggung jawab yang kamu miliki? Namun, di tengah semua itu, kamu berhasil tumbuh dengan sangat baik. Aku mengagumi bagaimana kamu bisa menjadi pribadi yang begitu mandiri dan berdikari tanpa kehilangan sisi lembut dalam dirimu.</p></article>
+
+<article class="pg"><div class="ord">Kesembilan belas</div><h3>Humility in every new encounter</h3><blockquote>“True humility is not making yourself smaller, but making others feel that there is room for them beside you.”</blockquote>
+<p>Aku sangat mengagumi kerendahan hatimu. Dan ternyata, bukan hanya aku yang merasakannya, tetapi hal ini juga divalidasi oleh orang tuaku. Terima kasih karena saat pertama kali bertemu Bapak, kamu bisa langsung beradaptasi dan berbincang tanpa terasa kaku. Sejujurnya, Bapakku juga merupakan orang yang senang berbincang (sepertiku, hehe), tetapi selama ini aku cukup jarang melihat beliau bisa begitu mudah nyambung ketika berbincang dengan teman laki-lakiku. Aku senang melihat bagaimana kamu bisa membawa dirimu dengan baik di lingkungan yang baru dan membuat orang lain merasa nyaman bahkan dalam kondisi pada saat itu kita berdua baru berkenalan dan bertemu.</p></article>
+
+<article class="pg"><div class="ord">Kedua puluh</div><h3>The courage to dream again</h3><blockquote>“Sometimes, meeting the right person does not give you a new future; it simply makes you brave enough to believe in one again.”</blockquote>
+<p>Aldo, salah satu ketakutan terbesarku selama ini adalah menaruh ekspektasi, dalam hal apa pun dan kepada siapa pun. Mungkin aku pernah menyampaikan ini sebelumnya. Aku sering kali merasa takut untuk kembali menggantungkan harapan pada sesuatu yang belum tentu bisa terwujud. Namun, dengan kehadiranmu dan bagaimana kamu memiliki orientasi yang jelas terhadap visi serta masa depan, aku merasa lebih <em>secure</em> untuk kembali bermimpi dan memiliki visi. Rasanya menyenangkan ketika aku bisa membayangkan banyak hal ke depan tanpa harus merasa bersalah karena sudah menaruh harapan. Terima kasih karena kehadiranmu membuatku kembali percaya bahwa memiliki harapan terhadap masa depan bukanlah sesuatu yang harus selalu aku takuti.</p></article>
+
+<article class="pg"><div class="ord">Kedua puluh satu</div><h3>A heart guided by faith</h3><blockquote>“A meaningful life is not measured only by what we pursue in this world, but also by the values we refuse to leave behind.”</blockquote>
+<p>Kepribadianmu yang aku amati sejauh ini menunjukkan betapa kamu memiliki batasan dalam pergaulan dan memahami hal-hal yang tidak seharusnya dilanggar berdasarkan nilai serta norma yang kamu yakini. Aku juga mengagumi kedekatanmu dengan keyakinanmu, bagaimana kamu tidak menjadikan kepentingan dunia sebagai satu-satunya tujuan dalam hidupmu. Ada nilai-nilai yang lebih besar yang kamu genggam dan jadikan pedoman dalam menjalani kehidupan. Dari semua itu, aku merasa bisa mengandalkanmu untuk menjagaku, hari ini dan seterusnya. Aku juga merasa bisa mempercayaimu untuk menjadi imam, sebagaimana yang pernah kamu sampaikan kepadaku.</p></article>
+
+<article class="pg"><div class="ord">Kedua puluh dua</div><h3>Choosing to see the good in others</h3><blockquote>“There is wisdom in choosing understanding over judgment, especially when we know so little about the battles others carry.”</blockquote>
+<p>Meskipun kamu tidak terlalu banyak bercerita tentang orang-orang di sekitarmu, dari caramu menuangkan pikiran, aku hampir tidak pernah melihatmu menaruh prasangka buruk terhadap orang lain atau melabeli mereka berdasarkan asumsi negatif. Rasanya, kamu selalu berusaha melihat sesuatu dari sudut pandang yang lebih positif dan memberikan ruang bagi orang lain untuk dipahami. Aku suka bagaimana caramu memandang orang lain, karena secara tidak langsung hal itu juga membantuku untuk belajar menjadi pribadi yang lebih dewasa dalam menilai dan memahami seseorang.</p></article>
+
+<article class="pg"><div class="ord">Kedua puluh tiga</div><h3>Stoicism in everyday life</h3><blockquote>“Strength is not found in controlling everything around us, but in learning to remain grounded amid everything we cannot control.”</blockquote>
+<p>Dari sekian banyak orang yang aku kenal dan pernah aku temui, kamu adalah salah satu orang dengan karakter stoik paling kuat yang pernah aku temui. Aku mempelajari stoikisme cukup lama, terlebih karena latar belakang akademikku berkaitan dengan sejarah dan filsafat. Oleh karena itu, aku cukup tertarik mengamati bagaimana kamu menerapkan nilai-nilai tersebut dalam kehidupan sehari-hari. Bagaimana kamu memahami hal-hal yang berada di luar kendalimu, mengelola reaksi terhadap keadaan, dan tetap berusaha rasional dalam menghadapi berbagai situasi. Aku merasa dunia membutuhkan lebih banyak orang dengan cara pandang sepertimu. Sebagai seorang ENFJ, aku juga merasa bangga memiliki "teman" sepertimu, seseorang yang bisa memberikan perspektif berbeda sekaligus mengimbangi caraku memandang dunia.</p></article>
+
+<article class="pg"><div class="ord">Kedua puluh empat</div><h3>The art of a creative mind</h3><blockquote>“Creativity is the ability to see possibilities where others see limitations, and to give those possibilities a form of their own.”</blockquote>
+<p>Dari banyaknya pencapaian yang sudah kamu raih, aku ingin mengingatkanmu bahwa kamu juga tumbuh dengan kreativitas yang tinggi dan memiliki begitu banyak kelebihan dalam bidang tersebut. Aku sedikit iri padamu, sejujurnya. Bagaimana bisa kamu begitu terampil dalam berbagai bidang sekaligus? Aku tahu kamu memiliki kemampuan yang mungkin selama ini tidak selalu kamu sadari atau kamu apresiasi sepenuhnya. Aku berharap kamu bisa lebih percaya diri dengan setiap karya yang kamu hasilkan, karena menurutku kemampuan kreatif yang kamu miliki merupakan salah satu bagian menarik dari dirimu yang patut terus dikembangkan.</p></article>
+
+<article class="pg"><div class="ord">Kedua puluh lima</div><h3>Someone I can count on</h3><blockquote>“Love does not make us less capable of standing on our own; sometimes, it simply reminds us that we were never meant to walk every road alone.”</blockquote>
+<p>Aldo, aku merasa untuk pertama kalinya dalam waktu yang cukup lama, aku bisa benar-benar mengandalkan orang lain untuk berbagai hal yang ada di pikiranku. Selama ini, aku terbiasa menjadi seseorang yang memikirkan banyak hal sendiri, mempertimbangkan berbagai kemungkinan, menyusun rencana, mencari solusi, dan memastikan bahwa semuanya tetap berjalan sebagaimana mestinya. Aku terbiasa menempatkan diriku sebagai orang yang harus selalu tahu apa yang perlu dilakukan dan bagaimana cara menyelesaikannya.</p>
+<p>Namun, bersamamu, aku mulai memahami bahwa mengandalkan orang lain bukan berarti kehilangan kemandirian atau kemampuan untuk bertanggung jawab atas diriku sendiri. Aku bisa datang kepadamu dengan berbagai cerita, membicarakan kekhawatiranku, meminta pendapat, bahkan membagikan hal-hal yang mungkin belum sepenuhnya bisa aku pahami sendiri. Aku merasa tidak harus selalu memiliki jawaban atas segala sesuatu sebelum menceritakannya kepadamu.</p>
+<p>Aku juga merasa bisa mempercayaimu untuk memikirkan sesuatu bersamaku, mempertimbangkan berbagai kemungkinan, dan membantuku melihat hal-hal yang mungkin luput dari sudut pandangku. Rasanya menyenangkan mengetahui bahwa aku memiliki seseorang yang tidak hanya bisa diajak berbagi kebahagiaan, tetapi juga bisa diajak menghadapi berbagai persoalan kehidupan. Seseorang yang bisa kuajak berdiskusi tentang keputusan sederhana hingga rencana-rencana besar yang mungkin akan kita hadapi di masa depan.</p>
+<p>Dan mungkin hal paling berarti dari semuanya adalah aku tidak lagi merasa harus selalu menjadi orang yang paling kuat dalam setiap keadaan. Aku tetap ingin menjadi pribadi yang mandiri, tetapi sekarang aku juga ingin belajar memberikan ruang bagi seseorang untuk turut menjaga, membantu, dan berjalan bersamaku. Terima kasih karena sejauh ini kamu membuatku merasa bahwa aku memiliki seseorang yang bisa kuandalkan, bukan karena aku tidak mampu melakukan semuanya sendiri, melainkan karena ternyata jauh lebih menyenangkan ketika kehidupan bisa dijalani bersama seseorang yang tepat.</p></article>
+
+<article class="pg"><div class="ord">Kedua puluh enam</div><h3>Simply, being you</h3><blockquote>“Beyond everything you have achieved and everything you are yet to become, I hope you know that being you has always been enough.”</blockquote>
+<p>Terakhir, dari semua hal yang sudah aku sampaikan, mungkin hal yang paling aku apresiasi adalah bagaimana kamu tetap menjadi dirimu sendiri sepenuhnya. Dan aku menyukai itu. Aku tidak ingin mengagumimu hanya karena sederet kualitas objektif yang sudah aku uraikan sebelumnya, atau karena berbagai pencapaian yang berhasil kamu raih. Terlepas dari semua itu, aku mengagumimu karena kamu adalah kamu. Dengan segala cara berpikirmu, kebiasaanmu, kelebihanmu, proses bertumbuhmu, dan segala hal yang membentukmu menjadi Aldo yang aku kenal hari ini. Aku tidak ingin kamu merasa harus menjadi sosok lain untuk bisa terus mendapatkan apresiasiku. Aku senang mengenalmu sebagai dirimu sendiri, dan aku berharap kamu juga selalu memiliki ruang untuk menjadi diri sendiri ketika bersamaku.</p></article>
+        </div>
+        <div class="turn">
+          <button type="button" id="prev" aria-label="Halaman sebelumnya">← <span class="lbl">Sebelumnya</span></button>
+          <div class="bar" aria-hidden="true"><i id="bar"></i></div>
+          <output id="count" aria-live="polite">1 / 26</output>
+          <button type="button" id="next" aria-label="Halaman berikutnya"><span class="lbl">Berikutnya</span> →</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="epilog" class="band cloth">
+  <div class="read prose">
+    <div class="chap"><span>Bagian penutup</span><h2>Epilog</h2><p class="close" style="margin-top:10px">Tentang seseorang yang ingin terus aku kenali</p></div>
+    <p class="lead">Setelah semua hal yang aku uraikan, mungkin kamu akan bertanya-tanya mengapa aku bisa mengamati begitu banyak hal tentang dirimu dalam kurun waktu yang sebenarnya belum terlalu panjang. Sejujurnya, aku juga tidak pernah membayangkan bahwa seseorang yang awalnya hanya kukenal melalui salah satu kanal media sosial bisa menjadi sosok yang begitu berarti dalam kehidupanku saat ini.</p>
+    <p>Seperti yang sebelumnya aku sampaikan, aku menulis semua ini bukan karena menganggapmu sebagai seseorang yang sempurna karna ini akan membebanimu secara tidak langsung. Aku tahu bahwa sebagai sesama manusia kamu juga memiliki kekurangan, ketakutan, kekhawatiran, dan berbagai hal yang mungkin masih sedang kamu usahakan untuk perbaiki. Namun, justru di situlah aku ingin mengenalmu lebih jauh. Aku tidak hanya ingin mengenal Aldo yang sedang berada dalam kondisi terbaiknya, tetapi juga Aldo yang sedang lelah, sedang meragukan dirinya sendiri, sedang menghadapi kegagalan, atau bahkan sedang tidak tahu harus melakukan apa.</p>
+    <p>Aku berharap kamu tidak pernah merasa harus selalu menjadi seseorang yang kuat, rasional, produktif, dan bisa diandalkan setiap saat. Kamu tetap berhak memiliki hari-hari yang tidak berjalan sesuai rencana. Kamu tetap berhak merasa lelah, meminta bantuan, dan memiliki ruang untuk bertumbuh. Aku ingin kamu tahu bahwa apresiasiku terhadap dirimu tidak hanya berlaku ketika kamu sedang berhasil mencapai sesuatu.</p>
+    <p>Aku juga tidak tahu bagaimana kehidupan akan membawa kita ke berbagai kemungkinan di masa depan. Akan ada banyak hal yang mungkin belum kita ketahui hari ini, berbagai keputusan yang harus kita ambil, penyesuaian yang perlu kita lakukan, dan tantangan yang mungkin tidak pernah kita bayangkan sebelumnya. Namun, aku berharap kita selalu memiliki kemauan untuk saling mengenal, memahami, dan mengusahakan dengan sebaik-baiknya.</p>
+    <p>Aku ingin melihatmu tumbuh, menyaksikan satu per satu mimpimu menjadi kenyataan, mendengar cerita tentang hal-hal yang berhasil kamu lakukan, dan menjadi salah satu orang yang ikut merayakan setiap pencapaianmu. Aku juga ingin kamu mengenalku dalam berbagai fase kehidupanku, termasuk ketika aku sedang tidak menjadi versi terbaik dari diriku sendiri.</p>
+    <p class="pause">Dan hari ini, di pertambahan usiamu,</p>
+    <p>Aku berdoa dengan tulus di usia yang bertambah ini hidupmu senantiasa dilimpahkan banyak kesempatan baik, kesehatan, ketenangan, dan kebahagiaan. Semoga setiap hal yang sedang kamu usahakan selalu diiringi dengan kelancaran dan keberhasilan. Semoga setiap doa yang kamu langitkan mendapatkan jawaban dan menjadi kenyataan. Semoga setiap mimpi yang ingin kamu capai dan rencanakan dapat diwujudkan.</p>
+    <p>Aku berdoa dengan tulus kamu selalu disertai kekuatan lahir batin untuk menghadapi hal-hal yang sulit untuk kamu kendalikan dan kebijaksanaan dalam mengambil setiap keputusan.</p>
+    <p>Aku berharap kamu tidak terlalu keras terhadap dirimu sendiri, kamu sudah melalui begitu banyak hal, Aldo, dan aku ingin kamu tidak lupa untuk sesekali berhenti, melihat ke belakang, lalu mengapresiasi sejauh apa kamu sudah melangkah. Terima kasih sudah menjadi dirimu sendiri dan hadir lalu memberikan ruang bagiku untuk mengenalmu. Aku senang bisa menjadi salah satu orang yang menyaksikan perjalanan hidupmu.</p>
+    <p>Pada akhirnya, dari seluruh 26 hal yang aku uraikan berakhir pada satu kesimpulan:</p>
+    <p><strong>Aku mengagumimu bukan karena kamu memenuhi daftar kualitas yang selama ini aku harapkan dari seseorang. Aku mengagumimu melalui proses pengenalan sederhana yang bertahap dan berhasil membawaku menemukan banyak hal baik dalam dirimu.</strong></p>
+    <p>Semoga dalam perjalanan panjang yang masih menunggu kamu di depan, kamu tidak pernah kehilangan keinginan untuk terus mengenali dirimu sendiri dan mengapresiasinya.</p>
+    <p>Semoga dalam perjalanan panjang yang masih menunggu kita di depan, kita tidak pernah kehilangan keinginan untuk saling memahami, bahkan ketika kita sudah merasa sangat mengenal satu sama lain.</p>
+    <p class="wish">Selamat ulang tahun, Aldo.</p>
+    <p class="close">Semoga kita selalu bersama, di bawah langit yang dipenuhi hal baik dan kebahagiaan.</p>
+    <div class="rule"></div>
+    <div class="colo"><h3>Bagian Terakhir</h3><p>Bandung, 8 Desember 2026.</p></div>
+  </div>
+</section>
+
+<section id="penulis" class="band">
+  <div class="wrap author">
+    <div><h2>Tentang Penulis</h2><div class="meta">Bandung, 18 Februari 2001</div></div>
+    <div class="prose">
+      <p><strong>Lita Karlina</strong> merupakan seorang perempuan kelahiran 18 Februari 2001 asal Bandung. Latar belakang akademiknya di bidang Ilmu Sejarah turut membentuk ketertarikannya terhadap sastra dan karya tulis sebagai bentuk ekspresi melalui bahasa.</p>
+      <p>Baginya, menulis adalah salah satu cara untuk mengingat dan mengabadikan hal-hal yang ada dalam pikirannya agar dapat dituangkan. Melalui jurnal personal ini, ia ingin menyampaikan apresiasinya kepada seseorang atas kehadirannya dan berbagai hal baik yang telah ia temukan selama proses perkenalan mereka.</p>
+    </div>
+  </div>
+</section>
+
+<footer>Personal Appreciation Journal untuk Dhonadio Aurell Azhar Prihatmaja, ditulis oleh Lita Karlina, 2026.</footer>
+
+<script>
+{
+  const track = document.getElementById('pages');
+  const pgs = [...track.querySelectorAll('.pg')];
+  const toc = document.getElementById('toc');
+  const prev = document.getElementById('prev');
+  const next = document.getElementById('next');
+  const count = document.getElementById('count');
+  const bar = document.getElementById('bar');
+  const n = pgs.length;
+  let cur = 0;
+
+  pgs.forEach((p, i) => {
+    const no = document.createElement('span');
+    no.className = 'no';
+    no.textContent = 'halaman ' + (i + 1) + ' dari ' + n;
+    p.appendChild(no);
+    p.id = 'p' + (i + 1);
+    const li = document.createElement('li');
+    const b = document.createElement('button');
+    b.type = 'button';
+    const s = document.createElement('span');
+    s.textContent = i + 1;
+    const t = document.createElement('em');
+    t.style.fontStyle = 'normal';
+    t.textContent = p.querySelector('h3').textContent;
+    b.append(s, t);
+    b.addEventListener('click', () => { go(i); if (window.matchMedia('(max-width:860px)').matches) track.scrollIntoView({block:'start'}); });
+    li.appendChild(b);
+    toc.appendChild(li);
+  });
+  const btns = [...toc.querySelectorAll('button')];
+
+  const fit = () => { const h = pgs[cur].offsetHeight; if (h) track.style.height = h + 'px'; };
+  const mark = i => {
+    cur = i;
+    count.textContent = (i + 1) + ' / ' + n;
+    bar.style.width = ((i + 1) / n * 100) + '%';
+    prev.disabled = i === 0;
+    next.disabled = i === n - 1;
+    btns.forEach((b, k) => b.setAttribute('aria-current', k === i ? 'true' : 'false'));
+    fit();
+  };
+  function go(i) {
+    i = Math.max(0, Math.min(n - 1, i));
+    track.scrollTo({left: pgs[i].offsetLeft - track.offsetLeft - track.clientLeft, behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth'});
+    mark(i);
+  }
+  prev.addEventListener('click', () => go(cur - 1));
+  next.addEventListener('click', () => go(cur + 1));
+  track.addEventListener('keydown', e => {
+    if (e.key === 'ArrowRight') { e.preventDefault(); go(cur + 1); }
+    if (e.key === 'ArrowLeft') { e.preventDefault(); go(cur - 1); }
+  });
+  let tid;
+  track.addEventListener('scroll', () => {
+    clearTimeout(tid);
+    tid = setTimeout(() => {
+      const i = Math.round(track.scrollLeft / track.clientWidth);
+      if (i !== cur && i >= 0 && i < n) mark(i);
+    }, 90);
+  }, {passive: true});
+  const ro = new ResizeObserver(() => { fit(); track.scrollLeft = cur * track.clientWidth; });
+  ro.observe(track.parentElement);
+
+  /* true-scale timeline: day 0 = 2 Oct, day 67 = 8 Dec */
+  for (const m of document.querySelectorAll('#tl .m')) m.style.left = (m.dataset.d / 67 * 100) + '%';
+
+  mark(0);
+}
+</script>
+</body>
+</html>
