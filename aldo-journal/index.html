@@ -96,9 +96,19 @@ nav.top .scroll a:hover,nav.top .scroll a:focus-visible{color:var(--ink);backgro
 .toc button:focus-visible{outline:2px solid var(--mark);outline-offset:1px}
 .toc button[aria-current=true]{background:var(--cloth);color:var(--acc)}
 .toc button[aria-current=true] span{color:var(--acc)}
-.pages{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;align-items:flex-start;scrollbar-width:none;transition:height .35s ease;border-radius:4px 14px 14px 4px}
-.pages::-webkit-scrollbar{display:none}
-.pg{flex:0 0 100%;scroll-snap-align:start;background:var(--paper);border:1px solid var(--line);border-radius:4px 14px 14px 4px;padding:clamp(24px,5vw,56px) clamp(20px,5vw,60px) 28px;position:relative}
+.pages{position:relative;isolation:isolate;perspective:2400px;transition:height .35s ease;touch-action:pan-y;outline:none}
+.pages:focus-visible{outline:2px solid var(--mark);outline-offset:6px}
+.pages::before,.pages::after{content:"";position:absolute;inset:0;z-index:-1;background:#fbf6ec;border:1px solid var(--line);border-radius:3px 10px 10px 3px}
+.pages::before{transform:translate(5px,5px)}
+.pages::after{transform:translate(10px,10px);z-index:-2;background:#f5ecdd;box-shadow:0 14px 26px -16px rgb(90 60 30/.45)}
+.pg{position:absolute;top:0;left:0;width:100%;visibility:hidden;transform-origin:left center;backface-visibility:hidden;background-color:#fffdf7;background-image:linear-gradient(90deg,rgb(110 80 40/.13),rgb(110 80 40/0) 34px),linear-gradient(180deg,rgb(255 255 255/0) 80%,rgb(160 127 90/.06)),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .35 0 0 0 0 .22 0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");border:1px solid var(--line);border-radius:3px 10px 10px 3px;box-shadow:0 1px 2px rgb(90 60 30/.12);padding:clamp(24px,5vw,56px) clamp(20px,5vw,60px) 28px clamp(30px,5.5vw,68px)}
+.pg::after{content:"";position:absolute;right:0;bottom:0;width:34px;height:34px;border-radius:0 0 10px 0;background:linear-gradient(135deg,rgb(0 0 0/0) 50%,rgb(150 120 80/.16) 50%,rgb(255 253 247) 72%);pointer-events:none}
+.pg.on{visibility:visible;z-index:2}
+.pg.flip{visibility:visible;z-index:3}
+.pg.out{animation:pgout .75s cubic-bezier(.45,.05,.4,1) forwards}
+.pg.in{animation:pgin .75s cubic-bezier(.45,.05,.4,1) forwards}
+@keyframes pgout{0%{transform:rotateY(0);box-shadow:0 1px 2px rgb(90 60 30/.12)}50%{box-shadow:30px 10px 40px rgb(60 40 20/.35)}100%{transform:rotateY(-100deg);box-shadow:0 0 0 rgb(0 0 0/0)}}
+@keyframes pgin{0%{transform:rotateY(-100deg);box-shadow:0 0 0 rgb(0 0 0/0)}50%{box-shadow:30px 10px 40px rgb(60 40 20/.35)}100%{transform:rotateY(0);box-shadow:0 1px 2px rgb(90 60 30/.12)}}
 .pg .ord{font:italic 500 20px/1.2 "Times New Roman",Times,serif;color:var(--acc)}
 .pg h3{font-size:clamp(30px,4.4vw,42px);margin:6px 0 18px}
 .pg blockquote{margin:0 0 22px;padding:0 0 0 18px;border-left:2px solid var(--cloth2);font:italic 500 21px/1.45 "Times New Roman",Times,serif;color:var(--soft)}
@@ -126,7 +136,7 @@ footer{border-top:1px solid var(--line);text-align:center;font-size:14px;color:v
 @media(max-width:700px){.duo{grid-template-columns:minmax(0,1fr)}.author{grid-template-columns:minmax(0,1fr)}
 .tl{height:auto;padding-left:28px}.tl .rail{left:9px;right:auto;top:6px;bottom:6px;width:2px;height:auto}.tl .ph{display:none}.tl .m{position:relative;left:auto!important;width:auto;padding:0 0 18px}.tl .m i,.tl .m.big i{left:-27px;top:3px}.tl .m.big i{left:-30px;top:0}.tl .m div,.tl .m.up div,.tl .m.dn div,.tl .m.l div,.tl .m.r div{position:static;width:auto;text-align:left}}
 @media(max-width:520px){.toc ol{grid-template-columns:minmax(0,1fr)}nav.top b{display:none}nav.top .scroll{margin-left:0}.turn button{padding:0 14px}.turn .bar{display:none}.lbl{display:none}body{font-size:16.5px}.duo p,.prose p,.pg p{text-align:left}}
-@media(prefers-reduced-motion:reduce){html,.pages{scroll-behavior:auto}.pages,.turn .bar i{transition:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.pages,.turn .bar i{transition:none}.pg.out,.pg.in{animation:none}}
 </style>
 </head>
 <body>
@@ -376,13 +386,15 @@ footer{border-top:1px solid var(--line);text-align:center;font-size:14px;color:v
     t.style.fontStyle = 'normal';
     t.textContent = p.querySelector('h3').textContent;
     b.append(s, t);
-    b.addEventListener('click', () => { go(i); if (window.matchMedia('(max-width:860px)').matches) track.scrollIntoView({block:'start'}); });
+    b.addEventListener('click', () => { go(i); if (window.matchMedia('(max-width:860px)').matches) track.scrollIntoView({block:'center'}); });
     li.appendChild(b);
     toc.appendChild(li);
   });
   const btns = [...toc.querySelectorAll('button')];
 
-  const fit = () => { const h = pgs[cur].offsetHeight; if (h) track.style.height = h + 'px'; };
+  const still = matchMedia('(prefers-reduced-motion:reduce)');
+  let busy = null;
+  const fit = (extra) => { const h = Math.max(pgs[cur].offsetHeight, extra || 0); if (h) track.style.height = h + 'px'; };
   const mark = i => {
     cur = i;
     count.textContent = (i + 1) + ' / ' + n;
@@ -390,12 +402,25 @@ footer{border-top:1px solid var(--line);text-align:center;font-size:14px;color:v
     prev.disabled = i === 0;
     next.disabled = i === n - 1;
     btns.forEach((b, k) => b.setAttribute('aria-current', k === i ? 'true' : 'false'));
+  };
+  const settle = () => {
+    if (busy) clearTimeout(busy.t);
+    pgs.forEach((p, k) => { p.classList.remove('flip', 'out', 'in'); p.classList.toggle('on', k === cur); });
+    busy = null;
     fit();
   };
   function go(i) {
     i = Math.max(0, Math.min(n - 1, i));
-    track.scrollTo({left: pgs[i].offsetLeft - track.offsetLeft - track.clientLeft, behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth'});
+    if (i === cur) return;
+    if (busy) settle();
+    const from = pgs[cur], to = pgs[i], fwd = i > cur;
     mark(i);
+    if (still.matches) { settle(); return; }
+    pgs.forEach(p => p.classList.remove('on'));
+    if (fwd) { to.classList.add('on'); from.classList.add('flip', 'out'); }
+    else { from.classList.add('on'); to.classList.add('flip', 'in'); }
+    fit(from.offsetHeight);
+    busy = {t: setTimeout(settle, 780)};
   }
   prev.addEventListener('click', () => go(cur - 1));
   next.addEventListener('click', () => go(cur + 1));
@@ -403,21 +428,23 @@ footer{border-top:1px solid var(--line);text-align:center;font-size:14px;color:v
     if (e.key === 'ArrowRight') { e.preventDefault(); go(cur + 1); }
     if (e.key === 'ArrowLeft') { e.preventDefault(); go(cur - 1); }
   });
-  let tid;
-  track.addEventListener('scroll', () => {
-    clearTimeout(tid);
-    tid = setTimeout(() => {
-      const i = Math.round(track.scrollLeft / track.clientWidth);
-      if (i !== cur && i >= 0 && i < n) mark(i);
-    }, 90);
-  }, {passive: true});
-  const ro = new ResizeObserver(() => { fit(); track.scrollLeft = cur * track.clientWidth; });
+  let sx = null, sy = 0;
+  track.addEventListener('pointerdown', e => { sx = e.clientX; sy = e.clientY; });
+  track.addEventListener('pointerup', e => {
+    if (sx === null) return;
+    const dx = e.clientX - sx, dy = e.clientY - sy;
+    sx = null;
+    if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.3) go(cur + (dx < 0 ? 1 : -1));
+  });
+  track.addEventListener('pointercancel', () => { sx = null; });
+  const ro = new ResizeObserver(() => { if (!busy) fit(); });
   ro.observe(track.parentElement);
 
   /* true-scale timeline: day 0 = 2 Oct, day 67 = 8 Dec */
   for (const m of document.querySelectorAll('#tl .m')) m.style.left = (m.dataset.d / 67 * 100) + '%';
 
   mark(0);
+  settle();
 }
 </script>
 </body>
